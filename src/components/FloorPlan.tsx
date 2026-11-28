@@ -58,6 +58,7 @@ export default function FloorPlan() {
                   src="/images/08-alaprajz.png"
                   alt="A ház földszinti és emeleti alaprajza"
                   fill
+                  loading="eager"
                   sizes="(min-width: 1024px) 62vw, 100vw"
                   className="object-contain p-2 mix-blend-multiply transition-transform duration-700 ease-[var(--ease-house)] group-hover:scale-[1.02]"
                 />
