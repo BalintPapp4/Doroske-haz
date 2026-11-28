@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+
+/* ============================================================
+   Design tokens — meleg, papír-szerű, építészeti magazin hangulat
+   ============================================================ */
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  --color-paper: #f4efe4;
+  --color-paper-dim: #ebe4d6;
+  --color-ink: #1d1c17;
+  --color-ink-soft: #2c2a23;
+  --color-stone: #8d8877;
+  --color-line: #d7cfbd;
+  --color-accent: #b1583b;
+  --color-accent-soft: #c9765a;
+  --color-sage: #7c8474;
+
+  --ease-house: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   Alap stílusok
+   ============================================================ */
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Lenis: a görgetést a Lenis vezérli, a natív smooth-ot kikapcsoljuk */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 60, "SOFT" 20, "WONK" 1;
+  }
+
+  a,
+  button {
+    outline-offset: 4px;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-accent);
+  }
+
+  img {
+    user-select: none;
+  }
+}
+
+/* ============================================================
+   Segéd osztályok
+   ============================================================ */
+@utility container-page {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  @media (width >= 64rem) {
+    padding-inline: 3.5rem;
+  }
+}
+
+@utility label-caps {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility hairline {
+  border-color: var(--color-line);
+}
+
+/* ============================================================
+   Bejárás (Walkthrough)
+   A JS-t megelőző állapot: csak az első jelenet látható, így
+   hidratálás előtt nincs villanás. Csökkentett mozgásnál a
+   szekció egyszerű, egymás alatti listává alakul.
+   ============================================================ */
+.walk[data-motion="on"] .walk-scene:not(:first-child) .walk-media {
+  clip-path: inset(100% 0% 0% 0%);
+}
+
+.walk[data-motion="on"] .walk-scene:not(:first-child) [data-copy-item] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.walk[data-motion="reduced"] .walk-stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+
+.walk[data-motion="reduced"] .walk-scene {
+  position: relative;
+  inset: auto;
+  height: 100svh;
+  min-height: 34rem;
+}
+
+.walk[data-motion="reduced"] .walk-copy {
+  position: absolute;
+}
+
+.walk[data-motion="reduced"] .walk-nav {
+  display: none;
+}
+
+/* Finom papír-szemcse a háttérben */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Görgetősáv */
+@supports (scrollbar-width: thin) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-stone) transparent;
+  }
+}
+
+/* Görgetés-animációk kikapcsolása, ha a felhasználó kéri */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
